@@ -29,7 +29,6 @@ export function UsuarioCrud(){
     async function removerUsuario(id: Pick<IUsuario, "id">){
         try{
             const usuarioRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(Number(id))).delete()
-            await db.close()
             if(usuarioRemovido) {
                 return usuarioRemovido
             }
@@ -87,6 +86,4 @@ export function UsuarioCrud(){
     return {addUsuario, getUsuario, getUsuarios, removerUsuario, updateUsuario}
 
 }
-
-
 

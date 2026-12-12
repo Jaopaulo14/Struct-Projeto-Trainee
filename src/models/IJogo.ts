@@ -1,5 +1,5 @@
 export interface IJogo {
-    id: Number,
+    id: number,
     titulo: string,
     descricao: string,
     imagemLink: string,

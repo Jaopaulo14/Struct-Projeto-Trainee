@@ -30,10 +30,9 @@ export function JogoCrud(){
         return updatedJogo
     }
 
-    async function removerJogo(id: Pick<IJogo, "id">){
+    async function removerJogo(id: number){
         try{
-            const jogoRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(Number(id))).delete()
-            await db.close()
+            const jogoRemovido = await db.orm.public.Jogo.where((jogo) => jogo.id.eq(Number(id))).delete()
             if(jogoRemovido) {
                 return jogoRemovido
             }
@@ -43,7 +42,7 @@ export function JogoCrud(){
         }
     }
 
-    async function getJogo(idJogo: Pick<IJogo, "id">){
+    async function getJogo(idJogo: number){
         try{
             const resultado = await db.orm.public.Jogo.where({
                 id: Number(idJogo)
@@ -69,9 +68,9 @@ export function JogoCrud(){
 
     async function getJogos(){
         try {
-            const usuariosDb = await db.orm.public.Jogo.all();
+            const jogos = await db.orm.public.Jogo.all();
 
-            return usuariosDb.map((j) => {
+            return jogos.map((j) => {
                 var jogo : IJogo = {
                 id: j.id,
                 titulo: j.titulo,
