@@ -1,7 +1,7 @@
 import { IUsuario } from "../models/IUsuario";
 import { db } from "../prisma/db";
 
-export function UsuarioDb(){
+export function UsuarioCrud(){
 
     async function addUsuario(usuario: Pick<IUsuario, "nome" | "email" | "senha">){
         try{
@@ -63,7 +63,7 @@ export function UsuarioDb(){
         }
     }
 
-    async function getTodosUsuarios(){
+    async function getUsuarios(){
         try {
             const usuariosDb = await db.orm.public.Usuario.all();
 
@@ -84,7 +84,7 @@ export function UsuarioDb(){
         }
     }
 
-    return {addUsuario, getUsuario, getTodosUsuarios, removerUsuario, updateUsuario}
+    return {addUsuario, getUsuario, getUsuarios, removerUsuario, updateUsuario}
 
 }
 
