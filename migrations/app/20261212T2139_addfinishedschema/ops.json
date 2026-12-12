@@ -1,0 +1,72 @@
+[
+  {
+    "id": "column.public.Compra.finalizada",
+    "label": "Add column \"finalizada\" to \"Compra\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "finalizada",
+        "table": "Compra"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"finalizada\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Compra",
+          "finalizada"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"finalizada\" on \"Compra\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"finalizada\"",
+        "sql": "ALTER TABLE \"public\".\"Compra\" ADD COLUMN \"finalizada\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"finalizada\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Compra",
+          "finalizada"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"finalizada\" on \"Compra\""
+        }
+      },
+      {
+        "description": "verify column \"finalizada\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Compra",
+          "finalizada",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"finalizada\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Compra",
+          "finalizada",
+          "NO"
+        ]
+      }
+    ]
+  }
+]

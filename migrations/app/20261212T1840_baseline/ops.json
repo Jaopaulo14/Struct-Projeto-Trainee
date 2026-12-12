@@ -1,0 +1,366 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Compra",
+    "label": "Create table \"Compra\"",
+    "summary": "Creates table \"Compra\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Compra"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Compra\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Compra\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Compra\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Compra\"",
+        "sql": "CREATE TABLE \"public\".\"Compra\" (\n  \"idJogo\" int4 NOT NULL,\n  \"idUsuario\" int4 NOT NULL,\n  PRIMARY KEY (\"idUsuario\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Compra\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Compra\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Compra\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Jogo",
+    "label": "Create table \"Jogo\"",
+    "summary": "Creates table \"Jogo\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Jogo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Jogo\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Jogo\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Jogo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Jogo\"",
+        "sql": "CREATE TABLE \"public\".\"Jogo\" (\n  \"categorias\" text[] NOT NULL,\n  \"descricao\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"imagemLink\" text NOT NULL,\n  \"preco\" float8 NOT NULL,\n  \"titulo\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"Jogo_categorias_elem_not_null_d8be329d\" CHECK (array_position(\"categorias\", NULL) IS NULL)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Jogo\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Jogo\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Jogo\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Usuario",
+    "label": "Create table \"Usuario\"",
+    "summary": "Creates table \"Usuario\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Usuario"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Usuario\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Usuario\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Usuario\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Usuario\"",
+        "sql": "CREATE TABLE \"public\".\"Usuario\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"senha\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Usuario\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Usuario\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Usuario\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.Usuario.Usuario_email_key",
+    "label": "Add unique constraint on \"Usuario\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Usuario_email_key",
+        "table": "Usuario"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Usuario_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Usuario_email_key",
+          "public",
+          "\"public\".\"Usuario\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Usuario_email_key\" on \"Usuario\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Usuario_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"Usuario\" ADD CONSTRAINT \"Usuario_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Usuario_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Usuario_email_key",
+          "public",
+          "\"public\".\"Usuario\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Compra.Compra_idJogo_idx_08ec5a50",
+    "label": "Create index \"Compra_idJogo_idx_08ec5a50\" on \"Compra\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Compra_idJogo_idx_08ec5a50",
+        "table": "Compra"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Compra_idJogo_idx_08ec5a50\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Compra_idJogo_idx_08ec5a50\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Compra_idJogo_idx_08ec5a50\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Compra_idJogo_idx_08ec5a50\"",
+        "sql": "CREATE INDEX \"Compra_idJogo_idx_08ec5a50\" ON \"public\".\"Compra\" (\"idJogo\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Compra_idJogo_idx_08ec5a50\" exists on \"Compra\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Compra_idJogo_idx_08ec5a50\"",
+          "i",
+          "I",
+          "\"public\".\"Compra\"",
+          "btree",
+          "[\"idJogo\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Compra.Compra_idJogo_fkey",
+    "label": "Add foreign key \"Compra_idJogo_fkey\" on \"Compra\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Compra_idJogo_fkey",
+        "table": "Compra"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Compra_idJogo_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Compra_idJogo_fkey",
+          "public",
+          "\"public\".\"Compra\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Compra_idJogo_fkey\" on \"Compra\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Compra_idJogo_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Compra\"\nADD CONSTRAINT \"Compra_idJogo_fkey\"\nFOREIGN KEY (\"idJogo\")\nREFERENCES \"public\".\"Jogo\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Compra_idJogo_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Compra_idJogo_fkey",
+          "public",
+          "\"public\".\"Compra\"",
+          "f",
+          "[\"idJogo\"]",
+          "\"public\".\"Jogo\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Compra.Compra_idUsuario_fkey",
+    "label": "Add foreign key \"Compra_idUsuario_fkey\" on \"Compra\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Compra_idUsuario_fkey",
+        "table": "Compra"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Compra_idUsuario_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Compra_idUsuario_fkey",
+          "public",
+          "\"public\".\"Compra\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Compra_idUsuario_fkey\" on \"Compra\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Compra_idUsuario_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Compra\"\nADD CONSTRAINT \"Compra_idUsuario_fkey\"\nFOREIGN KEY (\"idUsuario\")\nREFERENCES \"public\".\"Usuario\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Compra_idUsuario_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Compra_idUsuario_fkey",
+          "public",
+          "\"public\".\"Compra\"",
+          "f",
+          "[\"idUsuario\"]",
+          "\"public\".\"Usuario\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
