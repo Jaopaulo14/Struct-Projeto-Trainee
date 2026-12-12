@@ -23,6 +23,7 @@ model Jogo {
 model Compra {
   idUsuario Int @id
   idJogo Int
+  finalizada Bool @default(false)
   jogo Jogo @relation(fields: [idJogo], references: [id])
   usuario Usuario @relation(fields: [idUsuario], references: [id])
 }

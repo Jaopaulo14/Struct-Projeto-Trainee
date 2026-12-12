@@ -1,4 +1,5 @@
 export interface ICompra {
-    id_usuario : number,
-    id_jogo: number
+    idUsuario : number,
+    idJogo: number,
+    finalizada: boolean
 }

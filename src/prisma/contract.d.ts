@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'975c245fc3957941b6ba59c6473cb656a28a12a80c9acf0592c1ff9f855c5165'>;
+  StorageHashBase<'d9278461aea9c484785a4d6ef5a0aaf3628fa37e77ab430663d280da4a220937'>;
 export type ExecutionHash =
   ExecutionHashBase<'e9e83466fb760df722923e28d3fc319459f07d3e483f00560730a60c4d3682cf'>;
 export type ProfileHash =
@@ -305,6 +305,7 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_Compra = {
+    finalizada: FieldOutputTypes['public']['Compra']['finalizada'];
     idJogo: FieldOutputTypes['public']['Compra']['idJogo'];
     idUsuario: FieldOutputTypes['public']['Compra']['idUsuario'];
     jogo: public_Jogo;
@@ -361,6 +362,16 @@ type ContractBase = Omit<
           readonly table: {
             readonly Compra: {
               columns: {
+                readonly finalizada: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
                 readonly idJogo: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -534,6 +545,10 @@ type ContractBase = Omit<
         readonly models: {
           readonly Compra: {
             readonly fields: {
+              readonly finalizada: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly idJogo: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -570,6 +585,7 @@ type ContractBase = Omit<
               readonly table: 'Compra';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly finalizada: { readonly column: 'finalizada' };
                 readonly idJogo: { readonly column: 'idJogo' };
                 readonly idUsuario: { readonly column: 'idUsuario' };
               };

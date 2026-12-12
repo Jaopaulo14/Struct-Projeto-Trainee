@@ -23,6 +23,13 @@
         "models": {
           "Compra": {
             "fields": {
+              "finalizada": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
               "idJogo": {
                 "nullable": false,
                 "type": {
@@ -74,6 +81,9 @@
             },
             "storage": {
               "fields": {
+                "finalizada": {
+                  "column": "finalizada"
+                },
                 "idJogo": {
                   "column": "idJogo"
                 },
@@ -276,6 +286,15 @@
           "table": {
             "Compra": {
               "columns": {
+                "finalizada": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
                 "idJogo": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -469,7 +488,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "975c245fc3957941b6ba59c6473cb656a28a12a80c9acf0592c1ff9f855c5165"
+    "storageHash": "d9278461aea9c484785a4d6ef5a0aaf3628fa37e77ab430663d280da4a220937"
   },
   "execution": {
     "executionHash": "e9e83466fb760df722923e28d3fc319459f07d3e483f00560730a60c4d3682cf",

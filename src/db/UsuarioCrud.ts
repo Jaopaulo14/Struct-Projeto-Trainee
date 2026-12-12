@@ -13,7 +13,7 @@ export function UsuarioCrud(){
             
         }
         catch (e){
-            throw new Error("Não foi possível cadastrar usuário: " + e)
+            throw new Error("Não foi possível adicionar jogo: " + e)
         }
     }
 
