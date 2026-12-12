@@ -1,13 +1,16 @@
 // use prisma-8
 
 model Usuario {
-  id        Int      @id @default(autoincrement())
+  id        String @id @onCreate(cuid(2))
   email     String   @unique
+  emailVerificado DateTime?
   senha     String
   nome      String
   criadoEm DateTime @default(now()) @onCreate(now())
   admin Bool @default(false)
   compras Compra[]
+  contas Conta[]
+  sessoes Sessao[]
 }
 
 model Jogo {
@@ -21,9 +24,34 @@ model Jogo {
 }
 
 model Compra {
-  idUsuario Int @id
+  idComprador String @id
   idJogo Int
   finalizada Bool @default(false)
   jogo Jogo @relation(fields: [idJogo], references: [id])
-  usuario Usuario @relation(fields: [idUsuario], references: [id])
+  usuario Usuario @relation(fields: [idComprador], references: [id])
+}
+
+model Conta {
+  id Int @id @default(autoincrement())
+  userId String
+  tipo String
+  provedor String
+  provedorContaId String
+  tokenRefresh String?
+  tokenAcesso String?
+  tokenTipo String?
+  idToken String?
+  estadoSessao String?
+  expiraEm Int?
+  escopo String?
+  refreshExpirarTokenEm Int?
+  usuario Usuario @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Sessao{
+  id String @id @onCreate(cuid(2))
+  tokenSessao String @unique
+  userId String
+  expiraEm DateTime
+  usuario Usuario @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
