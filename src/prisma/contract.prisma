@@ -4,8 +4,9 @@ model Usuario {
   id        Int      @id @default(autoincrement())
   email     String   @unique
   senha     String
-  name      String
-  createdAt DateTime @default(now()) @onCreate(now())
+  nome      String
+  criadoEm DateTime @default(now()) @onCreate(now())
+  admin Bool @default(false)
   compras Compra[]
 }
 

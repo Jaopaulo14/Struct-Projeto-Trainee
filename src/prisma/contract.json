@@ -177,7 +177,14 @@
           },
           "Usuario": {
             "fields": {
-              "createdAt": {
+              "admin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "criadoEm": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -201,7 +208,7 @@
                   "kind": "scalar"
                 }
               },
-              "name": {
+              "nome": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -235,8 +242,11 @@
             },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
+                "admin": {
+                  "column": "admin"
+                },
+                "criadoEm": {
+                  "column": "criadoEm"
                 },
                 "email": {
                   "column": "email"
@@ -244,8 +254,8 @@
                 "id": {
                   "column": "id"
                 },
-                "name": {
-                  "column": "name"
+                "nome": {
+                  "column": "nome"
                 },
                 "senha": {
                   "column": "senha"
@@ -392,7 +402,16 @@
             },
             "Usuario": {
               "columns": {
-                "createdAt": {
+                "admin": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "criadoEm": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "default": {
@@ -418,7 +437,7 @@
                   },
                   "nullable": false
                 },
-                "name": {
+                "nome": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -450,10 +469,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "2bd354573d9abaf7df62416d78e5301ab73bef81acfdc6b56e1b8f01a12b68a8"
+    "storageHash": "975c245fc3957941b6ba59c6473cb656a28a12a80c9acf0592c1ff9f855c5165"
   },
   "execution": {
-    "executionHash": "da2c33075d88dbb125c7cc6b11e5af257d696737edd33844d57f8fdbe874ffe4",
+    "executionHash": "e9e83466fb760df722923e28d3fc319459f07d3e483f00560730a60c4d3682cf",
     "mutations": {
       "defaults": [
         {
@@ -466,7 +485,7 @@
           },
           "ref": {
             "entry": "Usuario",
-            "field": "createdAt",
+            "field": "criadoEm",
             "namespace": "public"
           }
         }

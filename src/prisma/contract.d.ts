@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'2bd354573d9abaf7df62416d78e5301ab73bef81acfdc6b56e1b8f01a12b68a8'>;
+  StorageHashBase<'975c245fc3957941b6ba59c6473cb656a28a12a80c9acf0592c1ff9f855c5165'>;
 export type ExecutionHash =
-  ExecutionHashBase<'da2c33075d88dbb125c7cc6b11e5af257d696737edd33844d57f8fdbe874ffe4'>;
+  ExecutionHashBase<'e9e83466fb760df722923e28d3fc319459f07d3e483f00560730a60c4d3682cf'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -322,10 +322,11 @@ export namespace Models {
     readonly [RelationKeys]?: 'compras';
   };
   export type public_Usuario = {
-    createdAt: FieldOutputTypes['public']['Usuario']['createdAt'];
+    admin: FieldOutputTypes['public']['Usuario']['admin'];
+    criadoEm: FieldOutputTypes['public']['Usuario']['criadoEm'];
     email: FieldOutputTypes['public']['Usuario']['email'];
     id: FieldOutputTypes['public']['Usuario']['id'];
-    name: FieldOutputTypes['public']['Usuario']['name'];
+    nome: FieldOutputTypes['public']['Usuario']['nome'];
     senha: FieldOutputTypes['public']['Usuario']['senha'];
     compras: public_Compra[];
     readonly [RelationKeys]?: 'compras';
@@ -460,7 +461,17 @@ type ContractBase = Omit<
             };
             readonly Usuario: {
               columns: {
-                readonly createdAt: {
+                readonly admin: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly criadoEm: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
@@ -484,7 +495,7 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly name: {
+                readonly nome: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -620,7 +631,11 @@ type ContractBase = Omit<
           };
           readonly Usuario: {
             readonly fields: {
-              readonly createdAt: {
+              readonly admin: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly criadoEm: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -636,7 +651,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly name: {
+              readonly nome: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -662,10 +677,11 @@ type ContractBase = Omit<
               readonly table: 'Usuario';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
+                readonly admin: { readonly column: 'admin' };
+                readonly criadoEm: { readonly column: 'criadoEm' };
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
+                readonly nome: { readonly column: 'nome' };
                 readonly senha: { readonly column: 'senha' };
               };
             };
@@ -709,7 +725,7 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'Usuario';
-            readonly field: 'createdAt';
+            readonly field: 'criadoEm';
             readonly namespace: 'public';
           };
         },
