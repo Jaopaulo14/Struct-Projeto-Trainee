@@ -26,7 +26,7 @@ export function UsuarioCrud(){
         return updatedUsuario
     }
 
-    async function removerUsuario(id: Pick<IUsuario, "id">){
+    async function removerUsuario(id: number){
         try{
             const usuarioRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(Number(id))).delete()
             if(usuarioRemovido) {

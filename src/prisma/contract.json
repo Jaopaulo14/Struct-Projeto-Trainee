@@ -8,8 +8,16 @@
       "model": "Compra",
       "namespace": "public"
     },
+    "Conta": {
+      "model": "Conta",
+      "namespace": "public"
+    },
     "Jogo": {
       "model": "Jogo",
+      "namespace": "public"
+    },
+    "Sessao": {
+      "model": "Sessao",
       "namespace": "public"
     },
     "Usuario": {
@@ -30,14 +38,14 @@
                   "kind": "scalar"
                 }
               },
-              "idJogo": {
+              "idComprador": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "idUsuario": {
+              "idJogo": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -67,7 +75,7 @@
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "idUsuario"
+                    "idComprador"
                   ],
                   "targetFields": [
                     "id"
@@ -84,15 +92,173 @@
                 "finalizada": {
                   "column": "finalizada"
                 },
+                "idComprador": {
+                  "column": "idComprador"
+                },
                 "idJogo": {
                   "column": "idJogo"
-                },
-                "idUsuario": {
-                  "column": "idUsuario"
                 }
               },
               "namespaceId": "public",
               "table": "Compra"
+            }
+          },
+          "Conta": {
+            "fields": {
+              "escopo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "estadoSessao": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "expiraEm": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idToken": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "provedor": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "provedorContaId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "refreshExpirarTokenEm": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "tipo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenAcesso": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenRefresh": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenTipo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "usuario": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Usuario",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "escopo": {
+                  "column": "escopo"
+                },
+                "estadoSessao": {
+                  "column": "estadoSessao"
+                },
+                "expiraEm": {
+                  "column": "expiraEm"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "idToken": {
+                  "column": "idToken"
+                },
+                "provedor": {
+                  "column": "provedor"
+                },
+                "provedorContaId": {
+                  "column": "provedorContaId"
+                },
+                "refreshExpirarTokenEm": {
+                  "column": "refreshExpirarTokenEm"
+                },
+                "tipo": {
+                  "column": "tipo"
+                },
+                "tokenAcesso": {
+                  "column": "tokenAcesso"
+                },
+                "tokenRefresh": {
+                  "column": "tokenRefresh"
+                },
+                "tokenTipo": {
+                  "column": "tokenTipo"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Conta"
             }
           },
           "Jogo": {
@@ -185,6 +351,77 @@
               "table": "Jogo"
             }
           },
+          "Sessao": {
+            "fields": {
+              "expiraEm": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenSessao": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "usuario": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Usuario",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "expiraEm": {
+                  "column": "expiraEm"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "tokenSessao": {
+                  "column": "tokenSessao"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Sessao"
+            }
+          },
           "Usuario": {
             "fields": {
               "admin": {
@@ -211,10 +448,20 @@
                   "kind": "scalar"
                 }
               },
+              "emailVerificado": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -241,11 +488,41 @@
                     "id"
                   ],
                   "targetFields": [
-                    "idUsuario"
+                    "idComprador"
                   ]
                 },
                 "to": {
                   "model": "Compra",
+                  "namespace": "public"
+                }
+              },
+              "contas": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Conta",
+                  "namespace": "public"
+                }
+              },
+              "sessoes": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Sessao",
                   "namespace": "public"
                 }
               }
@@ -260,6 +537,9 @@
                 },
                 "email": {
                   "column": "email"
+                },
+                "emailVerificado": {
+                  "column": "emailVerificado"
                 },
                 "id": {
                   "column": "id"
@@ -295,12 +575,12 @@
                   },
                   "nullable": false
                 },
-                "idJogo": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                "idComprador": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
-                "idUsuario": {
+                "idJogo": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
@@ -332,7 +612,7 @@
                   },
                   "source": {
                     "columns": [
-                      "idUsuario"
+                      "idComprador"
                     ],
                     "namespaceId": "public",
                     "tableName": "Compra"
@@ -358,7 +638,118 @@
               ],
               "primaryKey": {
                 "columns": [
-                  "idUsuario"
+                  "idComprador"
+                ]
+              },
+              "uniques": []
+            },
+            "Conta": {
+              "columns": {
+                "escopo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "estadoSessao": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "expiraEm": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "idToken": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "provedor": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "provedorContaId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "refreshExpirarTokenEm": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "tipo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "tokenAcesso": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "tokenRefresh": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "tokenTipo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Conta_userId_idx_a489d58a"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Conta"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Usuario"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "Conta_userId_idx_a489d58a",
+                  "prefix": "Conta_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
                 ]
               },
               "uniques": []
@@ -419,6 +810,77 @@
               },
               "uniques": []
             },
+            "Sessao": {
+              "columns": {
+                "expiraEm": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "tokenSessao": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Sessao_userId_idx_a489d58a"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Sessao"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Usuario"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "Sessao_userId_idx_a489d58a",
+                  "prefix": "Sessao_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "tokenSessao"
+                  ]
+                }
+              ]
+            },
             "Usuario": {
               "columns": {
                 "admin": {
@@ -447,13 +909,17 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "emailVerificado": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "nome": {
@@ -488,12 +954,23 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d9278461aea9c484785a4d6ef5a0aaf3628fa37e77ab430663d280da4a220937"
+    "storageHash": "adb9dd28c36353a241aafce06526896ee911e2239400bcf77659fd6701f89bcb"
   },
   "execution": {
-    "executionHash": "e9e83466fb760df722923e28d3fc319459f07d3e483f00560730a60c4d3682cf",
+    "executionHash": "0b2f91d47bbc9c1c93c2626d20467b498610382ffe922c9dd897ce53e51701f5",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "cuid2",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Sessao",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
@@ -505,6 +982,17 @@
           "ref": {
             "entry": "Usuario",
             "field": "criadoEm",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "cuid2",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Usuario",
+            "field": "id",
             "namespace": "public"
           }
         }
