@@ -6,11 +6,10 @@ export function UsuarioDb(){
     async function addUsuario(usuario: Pick<IUsuario, "nome" | "email" | "senha">){
         try{
             const criado = await db.orm.public.Usuario.create({
-                name: usuario.nome,
+                nome: usuario.nome,
                 email: usuario.email,
                 senha: usuario.senha
             })
-            await db.close
             
         }
         catch (e){
@@ -18,12 +17,26 @@ export function UsuarioDb(){
         }
     }
 
-    async function updateUsuario(){
-
+    async function updateUsuario(dados: IUsuario){
+        const updatedUsuario = await db.orm.public.Usuario.where((user) => user.id.eq(Number(dados.id))).update({
+            nome: dados.nome,
+            email: dados.email,
+            senha: dados.senha,
+        })
+        return updatedUsuario
     }
 
-    async function removerUsuario(){
-        
+    async function removerUsuario(id: Pick<IUsuario, "id">){
+        try{
+            const usuarioRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(Number(id))).delete()
+            await db.close()
+            if(usuarioRemovido) {
+                return usuarioRemovido
+            }
+        }
+        catch(e){
+            throw Error("Erro "+  e)
+        }
     }
 
     async function getUsuario(dados: Pick<IUsuario, "email" | "senha">){
@@ -32,15 +45,16 @@ export function UsuarioDb(){
                 email: dados.email,
                 senha: dados.senha
             }).first()
-            await db.close()
+
             if (resultado == null){
                 return null
             }
             const usuario : Omit<IUsuario, "senha"> = {
                 id: resultado.id,
-                nome: resultado.name,
+                nome: resultado.nome,
                 email: resultado.email,
-                criadoEm: resultado.createdAt
+                admin: resultado.admin,
+                criadoEm: resultado.criadoEm
             }
             return usuario
         }
@@ -52,13 +66,15 @@ export function UsuarioDb(){
     async function getTodosUsuarios(){
         try {
             const usuariosDb = await db.orm.public.Usuario.all();
-            await db.close()
+
             return usuariosDb.map((u) => {
                 var user : Omit<IUsuario, "senha"> = {
                     id: u.id,
-                    nome: u.name,
+                    nome: u.nome,
                     email: u.email,
-                    criadoEm: u.createdAt
+                    admin: u.admin,
+                    criadoEm: u.criadoEm
+                    
                 }
                 return user
             })
@@ -68,7 +84,9 @@ export function UsuarioDb(){
         }
     }
 
-    return {addUsuario, getUsuario, getTodosUsuarios}
+    return {addUsuario, getUsuario, getTodosUsuarios, removerUsuario, updateUsuario}
 
 }
+
+
 
