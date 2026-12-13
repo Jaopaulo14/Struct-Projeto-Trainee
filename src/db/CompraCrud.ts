@@ -6,7 +6,7 @@ export function CompraCrud(){
     async function addCompra(compra: Omit<ICompra, "finalizada">){
         try{
             const criado = await db.orm.public.Compra.create({
-                idUsuario: compra.idUsuario,
+                idComprador: compra.idUsuario,
                 idJogo: compra.idJogo
             })
             return criado 
@@ -18,7 +18,7 @@ export function CompraCrud(){
 
     async function finalizarCompra(compra: Omit<ICompra, "finalizada">){
         const jogoComprado = await db.orm.public.Compra.where({
-            idUsuario: compra.idUsuario,
+            idComprador: compra.idUsuario,
             idJogo: compra.idJogo
         }).update({
             finalizada: true
@@ -29,7 +29,7 @@ export function CompraCrud(){
     async function cancelarCompra(compra: Omit<ICompra, "finalizada">){
         try{
             const compraCancelada = await db.orm.public.Compra.where({
-            idUsuario: compra.idUsuario,
+            idComprador: compra.idUsuario,
             idJogo: compra.idJogo
         }).delete()
             if(compraCancelada) {
@@ -44,7 +44,7 @@ export function CompraCrud(){
     async function getCompra(dados: Omit<ICompra, "finalizada">){
         try{
             const resultado = await db.orm.public.Compra.where({
-            idUsuario: dados.idUsuario,
+            idComprador: dados.idUsuario,
             idJogo: dados.idJogo
         }).first()
 
@@ -52,7 +52,7 @@ export function CompraCrud(){
                 return null
             }
             let compra : ICompra = {
-                idUsuario: resultado.idUsuario,
+                idUsuario: resultado.idComprador,
                 idJogo: resultado.idJogo,
                 finalizada: resultado.finalizada,
             }
@@ -63,13 +63,13 @@ export function CompraCrud(){
         }
     }
 
-    async function getCompras(idUsuario: number, finalizadas: boolean = false){
+    async function getCompras(idUsuario: string, finalizadas: boolean = false){
         try {
-            const compras = await db.orm.public.Compra.where((compra) => compra.idUsuario.eq(Number(idUsuario)) && compra.finalizada.eq(finalizadas)).all();
+            const compras = await db.orm.public.Compra.where((compra) => compra.idComprador.eq(idUsuario) && compra.finalizada.eq(finalizadas)).all();
 
             return compras.map((c) => {
                 var compra : ICompra = {
-                    idUsuario: c.idUsuario,
+                    idUsuario: c.idComprador,
                     idJogo: c.idJogo,
                     finalizada: c.finalizada
                 }

@@ -1,5 +1,5 @@
 export interface IUsuario {
-    id: Number,
+    id: string,
     nome: string,
     email: string,
     senha: string,

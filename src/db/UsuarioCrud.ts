@@ -18,7 +18,7 @@ export function UsuarioCrud(){
     }
 
     async function updateUsuario(dados: IUsuario){
-        const updatedUsuario = await db.orm.public.Usuario.where((user) => user.id.eq(Number(dados.id))).update({
+        const updatedUsuario = await db.orm.public.Usuario.where((user) => user.id.eq(dados.id)).update({
             nome: dados.nome,
             email: dados.email,
             senha: dados.senha,
@@ -26,9 +26,9 @@ export function UsuarioCrud(){
         return updatedUsuario
     }
 
-    async function removerUsuario(id: number){
+    async function removerUsuario(id: string){
         try{
-            const usuarioRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(Number(id))).delete()
+            const usuarioRemovido = await db.orm.public.Usuario.where((usuario) => usuario.id.eq(id)).delete()
             if(usuarioRemovido) {
                 return usuarioRemovido
             }
